@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: Smart Home Energy Dashboards
+    orgId: 1
+    folder: Energy Monitoring
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /etc/grafana/provisioning/dashboards

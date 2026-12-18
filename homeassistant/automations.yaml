@@ -1,0 +1,51 @@
+# Home Assistant Energy Automations (Step 8)
+
+- id: high_standby_power_overnight
+  alias: "High standby power overnight"
+  description: "Alert when nighttime baseline exceeds 120 VA for 30 minutes."
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.circuit_1_power_va
+      above: 120
+      for: "00:30:00"
+  condition:
+    - condition: time
+      after: "00:00:00"
+      before: "05:00:00"
+  action:
+    - service: persistent_notification.create
+      data:
+        title: "High Overnight Standby Load"
+        message: "Circuit 1 standby load stayed >120 VA for 30 min. Check chargers/TV boxes."
+    # Uncomment once Home Assistant Companion App is configured:
+    # - service: notify.mobile_app_phone
+    #   data:
+    #     message: "Standby load >120 VA for 30 min. Check chargers/TV boxes."
+
+- id: appliance_cycle_complete
+  alias: "Appliance cycle complete"
+  description: "Notify when washing machine / appliance circuit drops below 5 VA for 3 minutes."
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.circuit_2_power_va
+      below: 5
+      for: "00:03:00"
+  action:
+    - service: persistent_notification.create
+      data:
+        title: "Appliance Cycle Complete"
+        message: "Circuit 2 load dropped below 5 VA for 3 minutes. Cycle finished."
+
+- id: peak_load_threshold_alert
+  alias: "Peak VA threshold exceeded"
+  description: "Warn when main circuit apparent power crosses 3000 VA for 2 minutes."
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.circuit_1_power_va
+      above: 3000
+      for: "00:02:00"
+  action:
+    - service: persistent_notification.create
+      data:
+        title: "Peak Load Alert"
+        message: "Circuit 1 exceeded 3000 VA for 2 minutes. Consider shifting heavy appliances."

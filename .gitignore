@@ -1,0 +1,24 @@
+# Environment & secrets
+.env
+firmware/include/secrets.h
+
+# PlatformIO build artifacts
+firmware/.pio/
+firmware/.vscode/
+
+# Docker runtime data
+mosquitto/data/
+mosquitto/log/
+influxdb/data/
+influxdb/config/
+grafana/data/
+homeassistant/.storage/
+homeassistant/*.db*
+homeassistant/*.log*
+homeassistant/.ha_run.lock
+homeassistant/.HA_VERSION
+
+# Python
+__pycache__/
+*.pyc
+.venv/

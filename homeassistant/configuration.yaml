@@ -1,0 +1,138 @@
+# Home Assistant Configuration (Step 5)
+default_config:
+
+automation: !include automations.yaml
+
+mqtt:
+  sensor:
+    # --- Circuit 1 (Starter Channel) ---
+    - name: "Circuit 1 Power (VA)"
+      unique_id: energy_node1_c1_power_va
+      state_topic: "home/energy/node1/c1"
+      unit_of_measurement: "VA"
+      device_class: apparent_power
+      state_class: measurement
+      value_template: "{{ value_json.apparent_w | float(0) }}"
+
+    - name: "Circuit 1 Current"
+      unique_id: energy_node1_c1_current_a
+      state_topic: "home/energy/node1/c1"
+      unit_of_measurement: "A"
+      device_class: current
+      state_class: measurement
+      value_template: "{{ value_json.Irms | float(0) }}"
+
+    - name: "Circuit 1 Energy (Wh)"
+      unique_id: energy_node1_c1_energy_wh
+      state_topic: "home/energy/node1/c1"
+      unit_of_measurement: "Wh"
+      device_class: energy
+      state_class: total_increasing
+      value_template: "{{ value_json.wh_total | float(0) }}"
+
+    # --- Circuit 2 (Multi-Circuit / ADS1115) ---
+    - name: "Circuit 2 Power (VA)"
+      unique_id: energy_node1_c2_power_va
+      state_topic: "home/energy/node1/c2"
+      unit_of_measurement: "VA"
+      device_class: apparent_power
+      state_class: measurement
+      value_template: "{{ value_json.apparent_w | float(0) }}"
+
+    - name: "Circuit 2 Current"
+      unique_id: energy_node1_c2_current_a
+      state_topic: "home/energy/node1/c2"
+      unit_of_measurement: "A"
+      device_class: current
+      state_class: measurement
+      value_template: "{{ value_json.Irms | float(0) }}"
+
+    - name: "Circuit 2 Energy (Wh)"
+      unique_id: energy_node1_c2_energy_wh
+      state_topic: "home/energy/node1/c2"
+      unit_of_measurement: "Wh"
+      device_class: energy
+      state_class: total_increasing
+      value_template: "{{ value_json.wh_total | float(0) }}"
+
+    # --- Circuit 3 (Multi-Circuit / ADS1115) ---
+    - name: "Circuit 3 Power (VA)"
+      unique_id: energy_node1_c3_power_va
+      state_topic: "home/energy/node1/c3"
+      unit_of_measurement: "VA"
+      device_class: apparent_power
+      state_class: measurement
+      value_template: "{{ value_json.apparent_w | float(0) }}"
+
+    - name: "Circuit 3 Current"
+      unique_id: energy_node1_c3_current_a
+      state_topic: "home/energy/node1/c3"
+      unit_of_measurement: "A"
+      device_class: current
+      state_class: measurement
+      value_template: "{{ value_json.Irms | float(0) }}"
+
+    - name: "Circuit 3 Energy (Wh)"
+      unique_id: energy_node1_c3_energy_wh
+      state_topic: "home/energy/node1/c3"
+      unit_of_measurement: "Wh"
+      device_class: energy
+      state_class: total_increasing
+      value_template: "{{ value_json.wh_total | float(0) }}"
+
+    # --- Circuit 4 (Multi-Circuit / ADS1115) ---
+    - name: "Circuit 4 Power (VA)"
+      unique_id: energy_node1_c4_power_va
+      state_topic: "home/energy/node1/c4"
+      unit_of_measurement: "VA"
+      device_class: apparent_power
+      state_class: measurement
+      value_template: "{{ value_json.apparent_w | float(0) }}"
+
+    - name: "Circuit 4 Current"
+      unique_id: energy_node1_c4_current_a
+      state_topic: "home/energy/node1/c4"
+      unit_of_measurement: "A"
+      device_class: current
+      state_class: measurement
+      value_template: "{{ value_json.Irms | float(0) }}"
+
+    - name: "Circuit 4 Energy (Wh)"
+      unique_id: energy_node1_c4_energy_wh
+      state_topic: "home/energy/node1/c4"
+      unit_of_measurement: "Wh"
+      device_class: energy
+      state_class: total_increasing
+      value_template: "{{ value_json.wh_total | float(0) }}"
+
+    # --- Optional Step 9: True Power Meter (PZEM-004T / SDM120) ---
+    - name: "Mains Voltage"
+      unique_id: energy_node1_main_voltage_v
+      state_topic: "home/energy/node1/main"
+      unit_of_measurement: "V"
+      device_class: voltage
+      state_class: measurement
+      value_template: "{{ value_json.voltage_v | float(0) }}"
+
+    - name: "Mains Active Power"
+      unique_id: energy_node1_main_active_w
+      state_topic: "home/energy/node1/main"
+      unit_of_measurement: "W"
+      device_class: power
+      state_class: measurement
+      value_template: "{{ value_json.active_w | float(0) }}"
+
+    - name: "Mains Power Factor"
+      unique_id: energy_node1_main_pf
+      state_topic: "home/energy/node1/main"
+      device_class: power_factor
+      state_class: measurement
+      value_template: "{{ value_json.pf | float(0) }}"
+
+utility_meter:
+  circuit_1_daily_energy:
+    source: sensor.circuit_1_energy_wh
+    cycle: daily
+  circuit_1_monthly_energy:
+    source: sensor.circuit_1_energy_wh
+    cycle: monthly
